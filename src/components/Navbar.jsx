@@ -1,0 +1,23 @@
+import { useContext } from "react";
+import { FaMoon, FaSun } from "react-icons/fa";
+import { ThemeContext } from "../context/ThemeContextProvider";
+
+function Navbar() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  return (
+    <div
+      className="bg-gray-100 text-gray-900 border-b border-gray-300 p-4 
+    justify-between flex items-center dark:bg-gray-900 dark:text-white dark:border-gray-600"
+    >
+      <h1 className="text-3xl">Dashboard</h1>
+      <button
+        className="text-2xl text-black cursor-pointer"
+        onClick={toggleTheme}
+      >
+        {theme === "light" ? <FaMoon /> : <FaSun className="text-white" />}
+      </button>
+    </div>
+  );
+}
+
+export default Navbar;
